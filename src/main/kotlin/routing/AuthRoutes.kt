@@ -5,12 +5,9 @@ import com.example.data.dto.LogoutRequest
 import com.example.data.dto.RefreshRequest
 import com.example.data.dto.SignUpRequest
 import com.example.domain.repository.AuthRepository
-import com.example.domain.repository.RefreshTokenRepository
 import com.example.domain.repository.UserRepository
 import com.example.domain.util.AuthResult
-import com.example.security.hashing.PasswordHasher
-import com.example.security.token.JwtConfig
-import com.example.security.token.TokenService
+import com.example.logger
 import com.example.util.toUserResponse
 import io.ktor.http.*
 import io.ktor.server.auth.*
@@ -39,9 +36,6 @@ fun Route.authRoutes(
 
 
 
-
-
-
         // LOGIN
         post("/login") {
             val request = call.receive<LoginRequest>()
@@ -49,8 +43,8 @@ fun Route.authRoutes(
                 is AuthResult.Success -> call.respond(HttpStatusCode.OK, result.data)
                 is AuthResult.Error -> call.respond(result.status, mapOf("error" to result.message))
             }
-
         }
+
 
         // REFRESH (delegated)
         post("/refresh") {
@@ -81,11 +75,17 @@ fun Route.authRoutes(
 //    }
 
     authenticate("auth-jwt") {
-        get("/me") {
+        logger().info("authenticate('auth-jwt') triggered")
+
+        get("/auth/me") {
+            logger().info("/auth/me triggered!!!")
             val principal = call.principal<JWTPrincipal>()
                 ?: return@get call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Invalid or missing token"))
 
+            logger().info("principal: $principal")
+
             val userId = principal.payload.getClaim("userId").asString()
+            logger().info("userId: $userId")
             if (userId.isNullOrBlank()) {
                 call.respond(HttpStatusCode.BadRequest, mapOf("error" to "Invalid token payload"))
                 return@get

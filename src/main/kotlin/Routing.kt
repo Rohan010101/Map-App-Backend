@@ -2,9 +2,15 @@ package com.example
 
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
+import com.example.di.OverpassService
+import com.example.di.Services
 import com.example.domain.repository.AuthRepository
+import com.example.domain.repository.MapRepository
 import com.example.domain.repository.UserRepository
 import com.example.routing.authRoutes
+import com.example.routing.mapRoutes
+import com.example.routing.placeRoutes
+import com.example.routing.userRoutes
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
@@ -24,9 +30,13 @@ import org.slf4j.event.*
 
 fun Application.configureRouting(
     authRepository: AuthRepository,
-    userRepository: UserRepository
+    userRepository: UserRepository,
+    service: Services
 ) {
     routing {
         authRoutes(authRepository, userRepository)
+        userRoutes(userRepository)
+        mapRoutes(service)
+        placeRoutes(service)
     }
 }

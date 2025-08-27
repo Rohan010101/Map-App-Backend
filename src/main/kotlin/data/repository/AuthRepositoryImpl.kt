@@ -35,6 +35,8 @@ class AuthRepositoryImpl(
 
     // SIGN UP USER
     override suspend fun signupUser(request: SignUpRequest): AuthResult<TokenPair> {
+        logger().info("signupUser triggered!")
+
         val name = request.name.trim()
         val username = request.username.trim()
         val phone = request.phone.trim()
@@ -102,6 +104,7 @@ class AuthRepositoryImpl(
 
     // LOGIN USER
     override suspend fun loginUser(request: LoginRequest): AuthResult<TokenPair> {
+        logger().info("loginUser triggered!")
         val identifier = request.identifier.trim()
         val user = when {
             identifier.matches(emailRegex) -> userRepository.findUserByEmail(identifier)
@@ -139,6 +142,8 @@ class AuthRepositoryImpl(
 
     // REFRESH TOKEN
     override suspend fun refreshToken(request: RefreshRequest): AuthResult<TokenPair> {
+        logger().info("refreshToken triggered!")
+
         val encoded = request.refreshToken
         val decoded = try {
             JWT
@@ -219,6 +224,8 @@ class AuthRepositoryImpl(
 
     // LOGOUT
     override suspend fun logout(request: LogoutRequest): AuthResult<Unit> {
+        logger().info("logout triggered!")
+
         val encoded = request.refreshToken
         val decoded = try {
             JWT

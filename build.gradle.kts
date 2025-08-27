@@ -60,4 +60,18 @@ dependencies {
     // Optional: for Kotlin datetime support
     implementation("org.jetbrains.exposed:exposed-java-time:0.55.0")
 
+
+    implementation("io.projectreactor:reactor-core:3.6.4") // latest stable as of 2025
+
+
+    // Logging
+
+    // Ktor client
+    implementation("io.ktor:ktor-client-logging:2.3.12")
+    implementation("io.ktor:ktor-client-encoding:2.3.12") // gzip/deflate
+
+    implementation("io.ktor:ktor-client-content-negotiation:2.3.12")
+//    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.12")
+
+
 }
