@@ -9,7 +9,8 @@ data class POI(
     val category: String? = null,
     val latitude: Double,
     val longitude: Double,
-    val address: String? = null
+    val address: String? = null,
+    val distanceMeters: Double? = null
 )
 
 

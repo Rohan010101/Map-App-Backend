@@ -1,9 +1,11 @@
 package com.example.di
 
+import com.example.data.repository.FavoritesRepositoryImpl
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
 
 import com.example.data.repository.MapRepositoryImpl
+import com.example.domain.repository.FavoritesRepository
 import com.example.domain.repository.MapRepository
 import com.example.domain.util.ExpiringCache
 import com.example.domain.util.TokenBucket
@@ -58,4 +60,7 @@ class Services(app: Application) {
 
     // Repository
     val mapRepository: MapRepository = MapRepositoryImpl(overpass)
+
+    val favoritesRepository: FavoritesRepository = FavoritesRepositoryImpl()
+
 }

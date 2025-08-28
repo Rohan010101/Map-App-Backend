@@ -9,5 +9,4 @@ data class PlaceResult(
     val lon: Double,
     val displayName: String? = null,
     val address: Map<String, String>? = null
-
 )

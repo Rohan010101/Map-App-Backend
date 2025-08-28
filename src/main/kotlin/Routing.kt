@@ -7,10 +7,7 @@ import com.example.di.Services
 import com.example.domain.repository.AuthRepository
 import com.example.domain.repository.MapRepository
 import com.example.domain.repository.UserRepository
-import com.example.routing.authRoutes
-import com.example.routing.mapRoutes
-import com.example.routing.placeRoutes
-import com.example.routing.userRoutes
+import com.example.routing.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
@@ -38,5 +35,6 @@ fun Application.configureRouting(
         userRoutes(userRepository)
         mapRoutes(service)
         placeRoutes(service)
+        favoriteRoutes(service)
     }
 }
