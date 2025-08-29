@@ -85,5 +85,5 @@ fun Application.module() {
     configureSerialization()
     configureMonitoring()
     configureSecurity(jwtConfig)
-    configureRouting(authRepository, userRepository, services)
+    configureRouting(authRepository, userRepository, mapRepository, services)
 }

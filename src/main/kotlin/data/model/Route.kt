@@ -4,8 +4,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Route(
-    val distance: Double = 0.0,
-    val duration: Double = 0.0,
-    val geometry: String = "" // polyline
+    val geometry: List<List<Double>>, // [[lon, lat], [lon, lat], ...]
+    val distance: Double,             // in meters
+    val duration: Double              // in seconds
 )
 

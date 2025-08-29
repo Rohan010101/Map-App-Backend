@@ -53,14 +53,14 @@ class Services(app: Application) {
     // Token-bucket rate limiters
     val nominatimLimiter = TokenBucket(ratePerSecond = 1.0, burst = 2)
     val overpassLimiter = TokenBucket(ratePerSecond = 0.5, burst = 1)
+    val osrm = OsrmService(httpClient)   // ← add this
 
     // External services
     val nominatim = NominatimService(httpClient, cache, nominatimLimiter)
     val overpass = OverpassService(httpClient, cache, overpassLimiter)
 
     // Repository
-    val mapRepository: MapRepository = MapRepositoryImpl(overpass)
-
+    val mapRepository: MapRepository = MapRepositoryImpl(overpass, osrm)
     val favoritesRepository: FavoritesRepository = FavoritesRepositoryImpl()
 
 }

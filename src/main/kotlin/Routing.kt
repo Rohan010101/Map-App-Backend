@@ -28,6 +28,7 @@ import org.slf4j.event.*
 fun Application.configureRouting(
     authRepository: AuthRepository,
     userRepository: UserRepository,
+    mapRepository: MapRepository,
     service: Services
 ) {
     routing {
@@ -36,5 +37,6 @@ fun Application.configureRouting(
         mapRoutes(service)
         placeRoutes(service)
         favoriteRoutes(service)
+        routeController(mapRepository)
     }
 }
